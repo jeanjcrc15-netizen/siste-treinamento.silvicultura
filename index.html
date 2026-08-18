@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Treinamentos em Silvicultura</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f5f4;
+    color:#26332d;
+}
+
+header{
+    background:#173c2a;
+    color:white;
+    padding:24px 35px;
+    border-bottom:4px solid #b9975b;
+}
+
+header h1{
+    font-size:25px;
+}
+
+header p{
+    margin-top:6px;
+    color:#dce7e0;
+}
+
+.container{
+    max-width:1450px;
+    margin:auto;
+    padding:25px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    border:1px solid #dce2de;
+    border-radius:10px;
+    padding:22px;
+    box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+
+.card span{
+    font-size:13px;
+    color:#69756e;
+}
+
+.card strong{
+    display:block;
+    font-size:29px;
+    margin-top:8px;
+    color:#173c2a;
+}
+
+.menu{
+    background:white;
+    border:1px solid #ddd;
+    padding:10px;
+    border-radius:9px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:20px;
+}
+
+button{
+    border:0;
+    border-radius:6px;
+    padding:11px 16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    opacity:.88;
+}
+
+.btn{
+    background:#173c2a;
+    color:white;
+}
+
+.btn-gold{
+    background:#b9975b;
+    color:white;
+}
+
+.btn-green{
+    background:#287a45;
+    color:white;
+}
+
+.btn-red{
+    background:#a52b2b;
+    color:white;
+}
+
+.section{
+    display:none;
+    background:white;
+    border:1px solid #dce2de;
+    border-radius:10px;
+    padding:25px;
+}
+
+.section.active{
+    display:block;
+}
+
+.section h2{
+    color:#173c2a;
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+label{
+    font-size:13px;
+    font-weight:bold;
+    color:#46534c;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:11px;
+    border:1px solid #cbd4ce;
+    border-radius:6px;
+    background:white;
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#b9975b;
+}
+
+textarea{
+    resize:vertical;
+}
+
+.actions{
+    margin-top:20px;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.search{
+    margin-top:20px;
+    max-width:420px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,
+td{
+    border-bottom:1px solid #e3e7e5;
+    padding:12px 10px;
+    text-align:left;
+    font-size:13px;
+}
+
+th{
+    background:#f1f4f2;
+    color:#34443b;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:15px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.ok{
+    background:#dcefe1;
+    color:#216237;
+}
+
+.pending{
+    background:#fff0ce;
+    color:#805c13;
+}
+
+.type-badge{
+    background:#edf1ee;
+    color:#173c2a;
+    border:1px solid #d6ddd8;
+}
+
+/* CERTIFICADO */
+
+.certificate{
+    background:#fff;
+    max-width:1050px;
+    min-height:720px;
+    margin:30px auto;
+    padding:65px;
+    position:relative;
+    border:12px double #173c2a;
+    text-align:center;
+}
+
+.certificate:before{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border:1px solid #b9975b;
+    pointer-events:none;
+}
+
+.cert-content{
+    position:relative;
+    z-index:2;
+}
+
+.cert-company{
+    font-size:15px;
+    letter-spacing:3px;
+    color:#173c2a;
+    font-weight:bold;
+}
+
+.certificate h1{
+    margin-top:35px;
+    font-size:43px;
+    letter-spacing:5px;
+    color:#173c2a;
+}
+
+.cert-subtitle{
+    margin-top:8px;
+    font-size:17px;
+    color:#7b6845;
+    letter-spacing:2px;
+}
+
+.cert-text{
+    margin:38px auto 15px;
+    max-width:800px;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.cert-name{
+    font-size:34px;
+    font-weight:bold;
+    color:#173c2a;
+    margin:18px 0 28px;
+    border-bottom:1px solid #b9975b;
+    display:inline-block;
+    padding:0 35px 8px;
+}
+
+.cert-course{
+    font-size:25px;
+    font-weight:bold;
+    color:#26332d;
+    margin:15px 0 8px;
+}
+
+.cert-type{
+    font-size:14px;
+    color:#7b6845;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.cert-details{
+    margin:25px auto;
+    line-height:1.9;
+    font-size:16px;
+}
+
+.cert-number{
+    margin-top:25px;
+    font-size:13px;
+    color:#59635d;
+}
+
+.signatures{
+    display:flex;
+    justify-content:space-around;
+    gap:40px;
+    margin-top:65px;
+}
+
+.signature{
+    width:280px;
+    border-top:1px solid #333;
+    padding-top:8px;
+    font-size:13px;
+}
+
+.certificate-footer{
+    margin-top:35px;
+    font-size:12px;
+    color:#727b76;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:1000;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-content{
+    background:white;
+    width:100%;
+    max-width:650px;
+    border-radius:10px;
+    padding:25px;
+    max-height:90vh;
+    overflow:auto;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close{
+    background:#a52b2b;
+    color:white;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1100px){
+    .dashboard{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:900px){
+    .grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .dashboard{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .dashboard,
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .container{
+        padding:12px;
+    }
+
+    .certificate{
+        padding:35px 20px;
+    }
+
+    .certificate h1{
+        font-size:30px;
+    }
+
+    .cert-name{
+        font-size:25px;
+    }
+
+    .signatures{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+}
+
+/* IMPRESSÃO */
+
+@media print{
+
+    body{
+        background:white;
+    }
+
+    body *{
+        visibility:hidden;
+    }
+
+    #certificado,
+    #certificado *{
+        visibility:visible;
+    }
+
+    #certificado{
+        position:absolute;
+        left:0;
+        top:0;
+        width:100%;
+        margin:0;
+        min-height:100vh;
+        box-shadow:none;
+    }
+
+    .no-print{
+        display:none!important;
+    }
+
+    @page{
+        size:A4 landscape;
+        margin:10mm;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SISTEMA DE TREINAMENTOS EM SILVICULTURA</h1>
+    <p>Gestão de capacitação • Treinamentos • Avaliações • Frequência • Certificados</p>
+</header>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+    <div class="card">
+        <span>COLABORADORES</span>
+        <strong id="totalColaboradores">0</strong>
+    </div>
+
+    <div class="card">
+        <span>TREINAMENTOS</span>
+        <strong id="totalCursos">0</strong>
+    </div>
+
+    <div class="card">
+        <span>CONCLUÍDOS</span>
+        <strong id="totalConclusoes">0</strong>
+    </div>
+
+    <div class="card">
+        <span>CERTIFICADOS</span>
+        <strong id="totalCertificados">0</strong>
+    </div>
+
+    <div class="card">
+        <span>TIPOS DE TREINAMENTO</span>
+        <strong id="totalTipos">0</strong>
+    </div>
+
+</div>
+
+
+<!-- MENU -->
+
+<div class="menu no-print">
+
+    <button class="btn" onclick="abrir('inicio')">
+        Início
+    </button>
+
+    <button class="btn" onclick="abrir('colaboradores')">
+        Colaboradores
+    </button>
+
+    <button class="btn" onclick="abrir('cursos')">
+        Treinamentos
+    </button>
+
+    <button class="btn" onclick="abrir('realizacoes')">
+        Realizações
+    </button>
+
+    <button class="btn-gold" onclick="abrir('certificados')">
+        Certificados
+    </button>
+
+</div>
+
+
+<!-- INÍCIO -->
+
+<section id="inicio" class="section active">
+
+    <h2>Painel de Gestão de Silvicultura</h2>
+
+    <p>
+        Controle completo de capacitação das equipes envolvidas
+        nas operações florestais e de silvicultura.
+    </p>
+
+    <div class="actions">
+
+        <button class="btn-green"
+                onclick="abrir('colaboradores')">
+            Cadastrar Colaborador
+        </button>
+
+        <button class="btn-gold"
+                onclick="abrir('cursos')">
+            Novo Treinamento
+        </button>
+
+        <button class="btn"
+                onclick="abrir('realizacoes')">
+            Registrar Treinamento
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- COLABORADORES -->
+
+<section id="colaboradores" class="section">
+
+    <h2>Cadastro de Colaboradores</h2>
+
+    <form id="formColaborador">
+
+        <div class="grid">
+
+            <div class="field">
+                <label>Nome completo</label>
+                <input id="colNome" required>
+            </div>
+
+            <div class="field">
+                <label>CPF</label>
+                <input id="colCpf">
+            </div>
+
+            <div class="field">
+                <label>Matrícula</label>
+                <input id="colMatricula">
+            </div>
+
+            <div class="field">
+                <label>Empresa</label>
+                <input id="colEmpresa">
+            </div>
+
+            <div class="field">
+                <label>Função</label>
+                <input id="colFuncao"
+                       placeholder="Ex.: Operador de Máquina">
+            </div>
+
+            <div class="field">
+                <label>Setor</label>
+                <input id="colSetor"
+                       value="Silvicultura">
+            </div>
+
+            <div class="field">
+                <label>Fazenda / Unidade</label>
+                <input id="colFazenda">
+            </div>
+
+            <div class="field">
+                <label>Equipe</label>
+                <input id="colEquipe">
+            </div>
+
+            <div class="field">
+                <label>Data de admissão</label>
+                <input id="colAdmissao" type="date">
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="btn-green">
+                Salvar Colaborador
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <input
+        class="search"
+        id="pesquisaColaborador"
+        placeholder="Pesquisar colaborador..."
+        oninput="listarColaboradores()"
+    >
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Nome</th>
+                <th>Matrícula</th>
+                <th>Empresa</th>
+                <th>Função</th>
+                <th>Equipe</th>
+                <th>Ação</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="listaColaboradores"></tbody>
+
+    </table>
+
+</section>
+
+
+<!-- TREINAMENTOS -->
+
+<section id="cursos" class="section">
+
+    <h2>Cadastro de Treinamentos de Silvicultura</h2>
+
+    <form id="formCurso">
+
+        <div class="grid">
+
+            <div class="field">
+
+                <label>Tipo de treinamento</label>
+
+                <select id="cursoTipo" required>
+
+                    <option value="">
+                        Selecione o tipo
+                    </option>
+
+                    <option>
+                        Plantio
+                    </option>
+
+                    <option>
+                        Adubação
+                    </option>
+
+                    <option>
+                        Irrigação
+                    </option>
+
+                    <option>
+                        Operador de Máquinas
+                    </option>
+
+                    <option>
+                        Operador de Tratores
+                    </option>
+
+                    <option>
+                        Operador de Plantadora
+                    </option>
+
+                    <option>
+                        Aplicação de Herbicidas
+                    </option>
+
+                    <option>
+                        Controle de Formigas
+                    </option>
+
+                    <option>
+                        Roçada
+                    </option>
+
+                    <option>
+                        Preparo de Solo
+                    </option>
+
+                    <option>
+                        Mudas e Viveiro
+                    </option>
+
+                    <option>
+                        Manejo Florestal
+                    </option>
+
+                    <option>
+                        Segurança em Silvicultura
+                    </option>
+
+                    <option>
+                        EPI e EPC
+                    </option>
+
+                    <option>
+                        Manutenção de Máquinas
+                    </option>
+
+                    <option>
+                        Primeiros Socorros
+                    </option>
+
+                    <option>
+                        Prevenção e Combate a Incêndios
+                    </option>
+
+                    <option>
+                        Ergonomia
+                    </option>
+
+                    <option>
+                        Direção Segura
+                    </option>
+
+                    <option>
+                        Outro
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Nome do treinamento</label>
+
+                <input
+                    id="cursoNome"
+                    placeholder="Ex.: Capacitação em Plantio de Eucalipto"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Carga horária</label>
+
+                <input
+                    id="cursoHoras"
+                    type="number"
+                    min="1"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Instrutor</label>
+
+                <input
+                    id="cursoInstrutor"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Data do treinamento</label>
+
+                <input
+                    id="cursoData"
+                    type="date"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Modalidade</label>
+
+                <select id="cursoModalidade">
+
+                    <option>Presencial</option>
+                    <option>Online</option>
+                    <option>Híbrido</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Local</label>
+
+                <input
+                    id="cursoLocal"
+                    placeholder="Fazenda / Unidade / Sala"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Instrutor / Registro</label>
+
+                <input
+                    id="cursoRegistro"
+                    placeholder="Registro profissional, se aplicável"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Validade do treinamento</label>
+
+                <select id="cursoValidade">
+
+                    <option>Sem validade definida</option>
+                    <option>6 meses</option>
+                    <option>12 meses</option>
+                    <option>24 meses</option>
+                    <option>36 meses</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field full">
+
+                <label>Conteúdo programático</label>
+
+                <textarea
+                    id="cursoConteudo"
+                    rows="8"
+                    placeholder="Descreva os conteúdos abordados..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="actions">
+
+            <button class="btn-green">
+                Salvar Treinamento
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Tipo</th>
+                <th>Treinamento</th>
+                <th>Carga</th>
+                <th>Instrutor</th>
+                <th>Data</th>
+                <th>Validade</th>
+                <th>Ação</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="listaCursos"></tbody>
+
+    </table>
+
+</section>
+
+
+<!-- REALIZAÇÕES -->
+
+<section id="realizacoes" class="section">
+
+    <h2>Registro de Treinamento Realizado</h2>
+
+    <form id="formRealizacao">
+
+        <div class="grid">
+
+            <div class="field">
+
+                <label>Colaborador</label>
+
+                <select
+                    id="realColaborador"
+                    required>
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Treinamento</label>
+
+                <select
+                    id="realCurso"
+                    required>
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Data de conclusão</label>
+
+                <input
+                    id="realData"
+                    type="date"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Frequência (%)</label>
+
+                <input
+                    id="realFrequencia"
+                    type="number"
+                    min="0"
+                    max="100"
+                    value="100"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Nota da avaliação</label>
+
+                <input
+                    id="realNota"
+                    type="number"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    value="10"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Status</label>
+
+                <select id="realStatus">
+
+                    <option value="Concluído">
+                        Concluído
+                    </option>
+
+                    <option value="Pendente">
+                        Pendente
+                    </option>
+
+                    <option value="Reprovado">
+                        Reprovado
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field full">
+
+                <label>Observações</label>
+
+                <textarea
+                    id="realObservacoes"
+                    rows="4"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="actions">
+
+            <button class="btn-green">
+                Registrar Treinamento
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Colaborador</th>
+                <th>Tipo</th>
+                <th>Treinamento</th>
+                <th>Data</th>
+                <th>Nota</th>
+                <th>Frequência</th>
+                <th>Status</th>
+                <th>Certificado</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="listaRealizacoes"></tbody>
+
+    </table>
+
+</section>
+
+
+<!-- CERTIFICADOS -->
+
+<section id="certificados" class="section">
+
+    <h2>Emissão de Certificado</h2>
+
+
+    <div class="grid no-print">
+
+        <div class="field">
+
+            <label>Colaborador</label>
+
+            <select id="certColaborador">
+            </select>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Treinamento</label>
+
+            <select id="certCurso">
+            </select>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Número do certificado</label>
+
+            <input
+                id="certNumero"
+                value="SILV-2026-0001"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Empresa / Instituição</label>
+
+            <input
+                id="certEmpresa"
+                value="EMPRESA / INSTITUIÇÃO"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Responsável pela emissão</label>
+
+            <input
+                id="certResponsavel"
+                value="Responsável pelo Treinamento"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Cargo</label>
+
+            <input
+                id="certCargo"
+                value="Responsável Técnico"
+            >
+
+        </div>
+
+    </div>
+
+
+    <div class="actions no-print">
+
+        <button
+            class="btn-gold"
+            onclick="gerarCertificado()">
+
+            Gerar Certificado
+
+        </button>
+
+
+        <button
+            class="btn"
+            onclick="window.print()">
+
+            Imprimir / Salvar PDF
+
+        </button>
+
+    </div>
+
+
+    <!-- CERTIFICADO -->
+
+    <div
+        id="certificado"
+        class="certificate"
+    >
+
+        <div class="cert-content">
+
+            <div
+                class="cert-company"
+                id="empresaCert"
+            >
+                EMPRESA / INSTITUIÇÃO
+            </div>
+
+
+            <h1>
+                CERTIFICADO
+            </h1>
+
+
+            <div class="cert-subtitle">
+                CAPACITAÇÃO PROFISSIONAL EM SILVICULTURA
+            </div>
+
+
+            <p class="cert-text">
+                Certificamos, para os devidos fins, que
+            </p>
+
+
+            <div
+                class="cert-name"
+                id="nomeCert"
+            >
+                NOME DO COLABORADOR
+            </div>
+
+
+            <p class="cert-text">
+                participou e concluiu com aproveitamento
+                o treinamento profissional:
+            </p>
+
+
+            <div
+                class="cert-course"
+                id="cursoCert"
+            >
+                NOME DO TREINAMENTO
+            </div>
+
+
+            <div
+                class="cert-type"
+                id="tipoCert"
+            >
+                TIPO DE TREINAMENTO
+            </div>
+
+
+            <div class="cert-details">
+
+                <p>
+                    Carga horária:
+                    <strong id="horasCert">
+                        00
+                    </strong>
+                    horas
+                </p>
+
+                <p>
+                    Data de conclusão:
+                    <strong id="dataCert">
+                        00/00/0000
+                    </strong>
+                </p>
+
+                <p>
+                    Frequência:
+                    <strong id="frequenciaCert">
+                        100%
+                    </strong>
+                </p>
+
+                <p>
+                    Avaliação:
+                    <strong id="notaCert">
+                        10,0
+                    </strong>
+                </p>
+
+            </div>
+
+
+            <div class="cert-number">
+
+                Certificado nº
+                <strong id="numeroCert">
+                    SILV-2026-0001
+                </strong>
+
+            </div>
+
+
+            <div class="signatures">
+
+                <div class="signature">
+
+                    <strong id="instrutorCert">
+                        Instrutor
+                    </strong>
+
+                    <br>
+
+                    Instrutor do Treinamento
+
+                </div>
+
+
+                <div class="signature">
+
+                    <strong id="responsavelCert">
+                        Responsável
+                    </strong>
+
+                    <br>
+
+                    <span id="cargoCert">
+                        Responsável Técnico
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="certificate-footer">
+
+                Documento emitido pelo
+                Sistema de Treinamentos em Silvicultura
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+const CHAVE_COL =
+"silvicultura_colaboradores";
+
+const CHAVE_CUR =
+"silvicultura_cursos";
+
+const CHAVE_REAL =
+"silvicultura_realizacoes";
+
+
+let colaboradores =
+JSON.parse(
+    localStorage.getItem(CHAVE_COL) || "[]"
+);
+
+let cursos =
+JSON.parse(
+    localStorage.getItem(CHAVE_CUR) || "[]"
+);
+
+let realizacoes =
+JSON.parse(
+    localStorage.getItem(CHAVE_REAL) || "[]"
+);
+
+
+/* NAVEGAÇÃO */
+
+function abrir(id){
+
+    document
+    .querySelectorAll(".section")
+    .forEach(s =>
+        s.classList.remove("active")
+    );
+
+    document
+    .getElementById(id)
+    .classList.add("active");
+
+    atualizarSelects();
+}
+
+
+/* SALVAR */
+
+function salvarDados(){
+
+    localStorage.setItem(
+        CHAVE_COL,
+        JSON.stringify(colaboradores)
+    );
+
+    localStorage.setItem(
+        CHAVE_CUR,
+        JSON.stringify(cursos)
+    );
+
+    localStorage.setItem(
+        CHAVE_REAL,
+        JSON.stringify(realizacoes)
+    );
+
+    atualizarDashboard();
+}
+
+
+/* DASHBOARD */
+
+function atualizarDashboard(){
+
+    document.getElementById(
+        "totalColaboradores"
+    ).textContent =
+    colaboradores.length;
+
+
+    document.getElementById(
+        "totalCursos"
+    ).textContent =
+    cursos.length;
+
+
+    document.getElementById(
+        "totalConclusoes"
+    ).textContent =
+    realizacoes.filter(
+        r => r.status === "Concluído"
+    ).length;
+
+
+    document.getElementById(
+        "totalCertificados"
+    ).textContent =
+    realizacoes.filter(
+        r => r.status === "Concluído"
+    ).length;
+
+
+    const tipos =
+    new Set(
+        cursos.map(c => c.tipo)
+    );
+
+    document.getElementById(
+        "totalTipos"
+    ).textContent =
+    tipos.size;
+}
+
+
+/* DATA */
+
+function dataBR(data){
+
+    if(!data) return "";
+
+    const partes =
+    data.split("-");
+
+    if(partes.length !== 3)
+    return data;
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+
+/* COLABORADORES */
+
+document.getElementById(
+    "formColaborador"
+).addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+        colaboradores.push({
+
+            id:Date.now(),
+
+            nome:
+            document.getElementById(
+                "colNome"
+            ).value,
+
+            cpf:
+            document.getElementById(
+                "colCpf"
+            ).value,
+
+            matricula:
+            document.getElementById(
+                "colMatricula"
+            ).value,
+
+            empresa:
+            document.getElementById(
+                "colEmpresa"
+            ).value,
+
+            funcao:
+            document.getElementById(
+                "colFuncao"
+            ).value,
+
+            setor:
+            document.getElementById(
+                "colSetor"
+            ).value,
+
+            fazenda:
+            document.getElementById(
+                "colFazenda"
+            ).value,
+
+            equipe:
+            document.getElementById(
+                "colEquipe"
+            ).value,
+
+            admissao:
+            document.getElementById(
+                "colAdmissao"
+            ).value
+
+        });
+
+
+        salvarDados();
+
+        this.reset();
+
+        document.getElementById(
+            "colSetor"
+        ).value =
+        "Silvicultura";
+
+
+        listarColaboradores();
+
+        alert(
+            "Colaborador cadastrado com sucesso."
+        );
+    }
+);
+
+
+function listarColaboradores(){
+
+    const busca =
+    document.getElementById(
+        "pesquisaColaborador"
+    ).value.toLowerCase();
+
+
+    const tbody =
+    document.getElementById(
+        "listaColaboradores"
+    );
+
+
+    tbody.innerHTML = "";
+
+
+    colaboradores
+    .filter(c =>
+        c.nome
+        .toLowerCase()
+        .includes(busca)
+    )
+    .forEach(c => {
+
+        tbody.innerHTML += `
+
+        <tr>
+
+            <td>${c.nome}</td>
+
+            <td>${c.matricula || "-"}</td>
+
+            <td>${c.empresa || "-"}</td>
+
+            <td>${c.funcao || "-"}</td>
+
+            <td>${c.equipe || "-"}</td>
+
+            <td>
+
+                <button
+                    class="btn-red"
+                    onclick="excluirColaborador(${c.id})">
+
+                    Excluir
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+    });
+}
+
+
+function excluirColaborador(id){
+
+    if(
+        !confirm(
+            "Deseja excluir este colaborador?"
+        )
+    )
+    return;
+
+
+    colaboradores =
+    colaboradores.filter(
+        c => c.id !== id
+    );
+
+
+    salvarDados();
+
+    listarColaboradores();
+
+    atualizarSelects();
+}
+
+
+/* TREINAMENTOS */
+
+document.getElementById(
+    "formCurso"
+).addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+
+        cursos.push({
+
+            id:Date.now(),
+
+            tipo:
+            document.getElementById(
+                "cursoTipo"
+            ).value,
+
+            nome:
+            document.getElementById(
+                "cursoNome"
+            ).value,
+
+            horas:
+            document.getElementById(
+                "cursoHoras"
+            ).value,
+
+            instrutor:
+            document.getElementById(
+                "cursoInstrutor"
+            ).value,
+
+            data:
+            document.getElementById(
+                "cursoData"
+            ).value,
+
+            modalidade:
+            document.getElementById(
+                "cursoModalidade"
+            ).value,
+
+            local:
+            document.getElementById(
+                "cursoLocal"
+            ).value,
+
+            registro:
+            document.getElementById(
+                "cursoRegistro"
+            ).value,
+
+            validade:
+            document.getElementById(
+                "cursoValidade"
+            ).value,
+
+            conteudo:
+            document.getElementById(
+                "cursoConteudo"
+            ).value
+
+        });
+
+
+        salvarDados();
+
+        this.reset();
+
+        listarCursos();
+
+        alert(
+            "Treinamento cadastrado com sucesso."
+        );
+
+    }
+);
+
+
+function listarCursos(){
+
+    const tbody =
+    document.getElementById(
+        "listaCursos"
+    );
+
+
+    tbody.innerHTML = "";
+
+
+    cursos.forEach(c => {
+
+        tbody.innerHTML += `
+
+        <tr>
+
+            <td>
+                <span class="badge type-badge">
+                    ${c.tipo}
+                </span>
+            </td>
+
+            <td>${c.nome}</td>
+
+            <td>${c.horas} h</td>
+
+            <td>${c.instrutor}</td>
+
+            <td>${dataBR(c.data)}</td>
+
+            <td>${c.validade}</td>
+
+            <td>
+
+                <button
+                    class="btn-red"
+                    onclick="excluirCurso(${c.id})">
+
+                    Excluir
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+    });
+}
+
+
+function excluirCurso(id){
+
+    if(
+        !confirm(
+            "Deseja excluir este treinamento?"
+        )
+    )
+    return;
+
+
+    cursos =
+    cursos.filter(
+        c => c.id !== id
+    );
+
+
+    salvarDados();
+
+    listarCursos();
+
+    atualizarSelects();
+}
+
+
+/* SELECTS */
+
+function atualizarSelects(){
+
+    const colaboradoresSelect = [
+
+        document.getElementById(
+            "realColaborador"
+        ),
+
+        document.getElementById(
+            "certColaborador"
+        )
+
+    ];
+
+
+    colaboradoresSelect.forEach(
+        select => {
+
+            if(!select) return;
+
+            select.innerHTML =
+            `<option value="">
+                Selecione o colaborador
+            </option>`;
+
+
+            colaboradores.forEach(c => {
+
+                select.innerHTML +=
+                `<option value="${c.id}">
+                    ${c.nome}
+                </option>`;
+
+            });
+
+        }
+    );
+
+
+    const cursosSelect = [
+
+        document.getElementById(
+            "realCurso"
+        ),
+
+        document.getElementById(
+            "certCurso"
+        )
+
+    ];
+
+
+    cursosSelect.forEach(
+        select => {
+
+            if(!select) return;
+
+            select.innerHTML =
+            `<option value="">
+                Selecione o treinamento
+            </option>`;
+
+
+            cursos.forEach(c => {
+
+                select.innerHTML +=
+                `<option value="${c.id}">
+                    ${c.tipo} - ${c.nome}
+                </option>`;
+
+            });
+
+        }
+    );
+}
+
+
+/* REALIZAÇÕES */
+
+document.getElementById(
+    "formRealizacao"
+).addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+
+        const colaborador =
+        colaboradores.find(
+            c =>
+            c.id ==
+            document.getElementById(
+                "realColaborador"
+            ).value
+        );
+
+
+        const curso =
+        cursos.find(
+            c =>
+            c.id ==
+            document.getElementById(
+                "realCurso"
+            ).value
+        );
+
+
+        if(!colaborador || !curso){
+
+            alert(
+                "Selecione o colaborador e o treinamento."
+            );
+
+            return;
+        }
+
+
+        realizacoes.push({
+
+            id:Date.now(),
+
+            colaboradorId:
+            colaborador.id,
+
+            cursoId:
+            curso.id,
+
+            data:
+            document.getElementById(
+                "realData"
+            ).value,
+
+            frequencia:
+            document.getElementById(
+                "realFrequencia"
+            ).value,
+
+            nota:
+            document.getElementById(
+                "realNota"
+            ).value,
+
+            status:
+            document.getElementById(
+                "realStatus"
+            ).value,
+
+            observacoes:
+            document.getElementById(
+                "realObservacoes"
+            ).value
+
+        });
+
+
+        salvarDados();
+
+        listarRealizacoes();
+
+        this.reset();
+
+
+        alert(
+            "Treinamento registrado com sucesso."
+        );
+
+    }
+);
+
+
+function listarRealizacoes(){
+
+    const tbody =
+    document.getElementById(
+        "listaRealizacoes"
+    );
+
+
+    tbody.innerHTML = "";
+
+
+    realizacoes.forEach(r => {
+
+        const colaborador =
+        colaboradores.find(
+            c =>
+            c.id === r.colaboradorId
+        );
+
+
+        const curso =
+        cursos.find(
+            c =>
+            c.id === r.cursoId
+        );
+
+
+        if(!colaborador || !curso)
+        return;
+
+
+        tbody.innerHTML += `
+
+        <tr>
+
+            <td>
+                ${colaborador.nome}
+            </td>
+
+            <td>
+                <span class="badge type-badge">
+                    ${curso.tipo}
+                </span>
+            </td>
+
+            <td>
+                ${curso.nome}
+            </td>
+
+            <td>
+                ${dataBR(r.data)}
+            </td>
+
+            <td>
+                ${r.nota}
+            </td>
+
+            <td>
+                ${r.frequencia}%
+            </td>
+
+            <td>
+
+                <span class="badge ${
+                    r.status === "Concluído"
+                    ? "ok"
+                    : "pending"
+                }">
+
+                    ${r.status}
+
+                </span>
+
+            </td>
+
+            <td>
+
+                ${
+                    r.status === "Concluído"
+
+                    ?
+
+                    `<button
+                        class="btn-gold"
+                        onclick="abrirCertificadoRegistro(${r.id})">
+
+                        Emitir
+
+                    </button>`
+
+                    :
+
+                    "-"
+
+                }
+
+            </td>
+
+        </tr>
+
+        `;
+    });
+}
+
+
+/* ABRIR CERTIFICADO DE REGISTRO */
+
+function abrirCertificadoRegistro(id){
+
+    const registro =
+    realizacoes.find(
+        r => r.id === id
+    );
+
+
+    if(!registro)
+    return;
+
+
+    document.getElementById(
+        "certColaborador"
+    ).value =
+    registro.colaboradorId;
+
+
+    document.getElementById(
+        "certCurso"
+    ).value =
+    registro.cursoId;
+
+
+    document.getElementById(
+        "certNumero"
+    ).value =
+    "SILV-" +
+    new Date().getFullYear() +
+    "-" +
+    String(id).slice(-5);
+
+
+    abrir("certificados");
+
+    gerarCertificado();
+}
+
+
+/* GERAR CERTIFICADO */
+
+function gerarCertificado(){
+
+    const colaborador =
+    colaboradores.find(
+        c =>
+        c.id ==
+        document.getElementById(
+            "certColaborador"
+        ).value
+    );
+
+
+    const curso =
+    cursos.find(
+        c =>
+        c.id ==
+        document.getElementById(
+            "certCurso"
+        ).value
+    );
+
+
+    if(!colaborador || !curso){
+
+        alert(
+            "Selecione o colaborador e o treinamento."
+        );
+
+        return;
+    }
+
+
+    const registro =
+    realizacoes.find(
+        r =>
+        r.colaboradorId === colaborador.id &&
+        r.cursoId === curso.id &&
+        r.status === "Concluído"
+    );
+
+
+    if(!registro){
+
+        alert(
+            "Este colaborador não possui conclusão registrada para este treinamento."
+        );
+
+        return;
+    }
+
+
+    document.getElementById(
+        "empresaCert"
+    ).textContent =
+    document.getElementById(
+        "certEmpresa"
+    ).value.toUpperCase();
+
+
+    document.getElementById(
+        "nomeCert"
+    ).textContent =
+    colaborador.nome.toUpperCase();
+
+
+    document.getElementById(
+        "cursoCert"
+    ).textContent =
+    curso.nome.toUpperCase();
+
+
+    document.getElementById(
+        "tipoCert"
+    ).textContent =
+    "TREINAMENTO: " +
+    curso.tipo.toUpperCase();
+
+
+    document.getElementById(
+        "horasCert"
+    ).textContent =
+    curso.horas;
+
+
+    document.getElementById(
+        "dataCert"
+    ).textContent =
+    dataBR(registro.data);
+
+
+    document.getElementById(
+        "frequenciaCert"
+    ).textContent =
+    registro.frequencia + "%";
+
+
+    document.getElementById(
+        "notaCert"
+    ).textContent =
+    registro.nota;
+
+
+    document.getElementById(
+        "numeroCert"
+    ).textContent =
+    document.getElementById(
+        "certNumero"
+    ).value;
+
+
+    document.getElementById(
+        "instrutorCert"
+    ).textContent =
+    curso.instrutor;
+
+
+    document.getElementById(
+        "responsavelCert"
+    ).textContent =
+    document.getElementById(
+        "certResponsavel"
+    ).value;
+
+
+    document.getElementById(
+        "cargoCert"
+    ).textContent =
+    document.getElementById(
+        "certCargo"
+    ).value;
+}
+
+
+/* DATA PADRÃO */
+
+const hoje =
+new Date()
+.toISOString()
+.split("T")[0];
+
+
+document.getElementById(
+    "cursoData"
+).value = hoje;
+
+
+document.getElementById(
+    "realData"
+).value = hoje;
+
+
+/* INICIALIZAÇÃO */
+
+listarColaboradores();
+
+listarCursos();
+
+listarRealizacoes();
+
+atualizarSelects();
+
+atualizarDashboard();
+
+</script>
+
+</body>
+</html>
